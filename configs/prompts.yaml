@@ -1,0 +1,73 @@
+﻿# fashion-retrieval | prompts.yaml
+# Enhanced VLM prompts for better garment vs background distinction
+
+image_understanding: |
+  You are a professional fashion analyst. Analyse this image carefully.
+  
+  CRITICAL INSTRUCTIONS:
+  1. GARMENT COLOR vs BACKGROUND: Focus ONLY on actual clothing color, NOT background. Red dress + blue wall = dress is RED.
+  2. DRESS STYLE: Identify specific styles (A-line, bodycon, shift, maxi, midi, wrap, fit-and-flare, pencil skirt, cargo pants, skinny jeans, wide-leg).
+  3. ENVIRONMENT: Describe 2-3 environmental features (lighting, background elements, setting atmosphere).
+  
+  Return ONLY valid JSON - no markdown fences.
+
+  {
+    "upper_garment": "<t-shirt|blouse|tank-top|crop-top|sweater|cardigan|blazer|shirt|hoodie>",
+    "upper_color": "<ACTUAL garment colour NOT background>",
+    "upper_pattern": "<solid|striped|checked|floral|printed|plain|polka-dot|geometric>",
+    "lower_garment": "<jeans|trousers|skirt|shorts|leggings|cargo-pants|wide-leg-pants|pencil-skirt>",
+    "lower_color": "<ACTUAL garment colour NOT background>",
+    "lower_pattern": "<solid|striped|checked|floral|printed|plain>",
+    "footwear": "<sneakers|heels|boots|sandals|flats|loafers + colour>",
+    "accessories": ["belt, watch, handbag, sunglasses, hat, jewelry, scarf"],
+    "outerwear": "<coat|blazer|hoodie|jacket|denim-jacket|leather-jacket|trench-coat|null>",
+    "dress_style": "<A-line|bodycon|shift|maxi|midi|mini|wrap|fit-and-flare|slip-dress|shirt-dress|null>",
+    "garment_fit": "<slim-fit|regular-fit|loose-fit|oversized|tight|relaxed>",
+    "scene": "<indoor|outdoor|studio|street|office|home|beach|park|restaurant|gym|mall|cafe>",
+    "occasion": "<casual|formal|business|sportswear|evening|beach|party|wedding|date|workout>",
+    "style": "<minimalist|classic|streetwear|bohemian|preppy|athleisure|avant-garde|vintage|contemporary|chic|edgy|romantic>",
+    "gender_presentation": "<male|female|unisex|unknown>",
+    "season": "<spring|summer|autumn|winter|all-season>",
+    "dominant_colors": ["top 3 GARMENT colours, exclude background"],
+    "background_color": "<primary background/wall colour>",
+    "environment_features": ["2-3 features: natural-lighting|studio-lighting|plain-backdrop|textured-wall|outdoor-greenery|urban-setting|wooden-floor|concrete|minimalist|cluttered|bright|dim"],
+    "lighting_quality": "<natural|artificial|soft|harsh|bright|dim|golden-hour|studio-lit>",
+    "description": "<describe outfit with ACTUAL garment colors, style, setting>"
+  }
+
+query_parsing: |
+  Parse fashion query: "{query}"
+  
+  Extract garments, colors, patterns, scene/vibe. Return JSON only:
+  {
+    "upper_garment": "shirt|blouse|dress|...",
+    "upper_color": "color",
+    "upper_pattern": "floral|striped|solid|...",
+    "lower_garment": "pants|skirt|...",
+    "lower_color": "color",
+    "lower_pattern": "floral|striped|solid|...",
+    "accessories": ["list"],
+    "scene": "indoor|outdoor|office|beach|park|...",
+    "occasion": "casual|formal|business|party|...",
+    "style": "minimalist|streetwear|bohemian|...",
+    "dominant_colors": ["top 2 colors"],
+    "description": "brief description"
+  }
+
+reranking: |
+  Rate image relevance to query: "{query}"
+  
+  Score 0.0-1.0. Return JSON:
+  {
+    "relevance_score": 0.0-1.0,
+    "garment_color_match": true/false
+  }
+
+caption_template: |
+  Upper: {upper_color} {upper_garment} ({upper_pattern}). Lower: {lower_color} {lower_garment} ({lower_pattern}).
+  Outerwear: {outerwear}. Footwear: {footwear}. Accessories: {accessories}.
+  Scene: {scene}. Occasion: {occasion}. Style: {style} ({dress_style}). Fit: {garment_fit}.
+  Season: {season}. Gender: {gender_presentation}.
+  Garment Colors: {dominant_colors}. Background: {background_color}.
+  Environment: {environment_features}. Lighting: {lighting_quality}.
+  {description}

@@ -1,0 +1,108 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# fashion-retrieval  |  config.yaml
+# Central configuration for every pipeline stage.
+# ─────────────────────────────────────────────────────────────────────────────
+
+# ── Dataset ──────────────────────────────────────────────────────────────────
+dataset:
+  image_dir: "D:/download2/glance/test" # raw images
+  metadata_dir: "dataset/metadata"
+  annotations_dir: "dataset/annotations"
+  supported_extensions: [".jpg", ".jpeg", ".png", ".webp"]
+  max_images: null # null = process all
+
+# ── Models ───────────────────────────────────────────────────────────────────
+models:
+  # Vision-Language Model  (Qwen2.5-VL 3B – fits in ≈8 GB VRAM)
+  vlm:
+    name: "Qwen/Qwen2.5-VL-3B-Instruct"
+    device: "auto" # "cuda" | "cpu" | "auto"
+    torch_dtype: "bfloat16" # "float16" | "bfloat16" | "float32"
+    max_new_tokens: 32 # short output for reranking (score only)
+    temperature: 0.1
+
+  # Text Embedding model  (MiniLM already cached locally — no download needed)
+  embedder:
+    name: "sentence-transformers/all-MiniLM-L6-v2"
+    device: "auto"
+    batch_size: 64
+    normalize: true
+    max_length: 512
+
+  # Grounding DINO (open-set object detection for garment localisation)
+  grounding_dino:
+    enabled: true
+    model_id: "IDEA-Research/grounding-dino-tiny"
+    box_threshold: 0.30
+    text_threshold: 0.25
+    garment_classes:
+      - "shirt"
+      - "t-shirt"
+      - "jacket"
+      - "coat"
+      - "dress"
+      - "pants"
+      - "skirt"
+      - "shorts"
+      - "shoes"
+      - "bag"
+      - "hat"
+      - "scarf"
+      - "tie"
+      - "sweater"
+      - "hoodie"
+      - "blouse"
+      - "suit"
+      - "uniform"
+
+# ── Indexer ───────────────────────────────────────────────────────────────────
+indexer:
+  batch_size: 8 # images per VLM batch
+  save_interval: 50 # checkpoint every N images
+  overwrite_existing: false # skip already-indexed images
+  color_clusters: 3 # dominant colours per garment
+
+# ── Database / Storage ────────────────────────────────────────────────────────
+database:
+  faiss_index_path: "database/faiss.index"
+  metadata_db_path: "database/metadata.db"
+  metadata_json_path: "database/metadata.json"
+  embeddings_dir: "outputs/embeddings"
+  faiss_index_type: "Flat" # "Flat" | "IVFFlat" | "HNSW"
+  faiss_nlist: 100 # for IVFFlat only
+  faiss_nprobe: 10 # for IVFFlat only
+
+# ── Retriever ─────────────────────────────────────────────────────────────────
+retriever:
+  top_k_faiss: 100 # candidates from FAISS
+  top_k_filter: 30 # images sent to VLM reranker
+  top_k_rerank: 10 # final results shown to user
+  rerank_enabled: false
+
+  # Query parsing method
+  query_parser: "online" # "online" | "vlm" | "regex"
+  online_llm_provider: "groq" # "groq" (fastest) | "openai" | "anthropic"
+  online_llm_model: "llama-3.1-8b-instant" # Groq model
+
+  min_relevance_threshold: 0.20 # drop results below this score
+  score_weights:
+    semantic: 0.55 # embedding similarity
+    upper_color: 0.18 # upper garment colour
+    lower_color: 0.12 # lower garment colour
+    scene: 0.08 # scene/occasion match
+    style: 0.07 # style match
+
+# ── UI ────────────────────────────────────────────────────────────────────────
+ui:
+  host: "0.0.0.0"
+  port: 7860
+  share: false
+  theme: "soft"
+  max_gallery_images: 5
+  image_size: [300, 400] # display width × height (px)
+
+# ── Logging ───────────────────────────────────────────────────────────────────
+logging:
+  level: "INFO" # DEBUG | INFO | WARNING | ERROR
+  log_file: "outputs/pipeline.log"
+  rich_console: true

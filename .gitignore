@@ -1,0 +1,92 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environment
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# Project Specific - Models
+models/*.pt
+models/*.pth
+models/*.ckpt
+models/*.safetensors
+models/*.bin
+
+# Project Specific - Database
+database/*.db
+database/*.db-journal
+database/*.index
+database/*.json
+
+# Project Specific - Outputs
+outputs/embeddings/*.npy
+outputs/embeddings/*.json
+outputs/results/**
+
+# Project Specific - Test Images
+test/*.jpg
+test/*.jpeg
+test/*.png
+
+# Backup files
+*.backup
+*_old.*
+*.bak
+
+# Environment variables
+.env
+.env.local
+
+# Logs
+*.log
+logs/
+
+# Environment variables
+.env
+.env.local
+
+# Large files
+*.zip
+*.tar.gz
+*.rar
+
+# OS
+Thumbs.db
+../test
+test/

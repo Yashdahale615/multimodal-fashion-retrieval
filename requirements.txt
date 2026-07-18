@@ -1,0 +1,41 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Fashion Retrieval System — Python dependencies
+# Install with: pip install -r requirements.txt
+# ─────────────────────────────────────────────────────────────────────────────
+
+# ── Core ML / Deep Learning ───────────────────────────────────────────────────
+torch>=2.2.0
+torchvision>=0.17.0
+transformers>=4.45.0
+accelerate>=0.30.0
+sentence-transformers>=3.0.0
+
+# ── Qwen2.5-VL specific ────────────────────────────────────────────────────────
+qwen-vl-utils>=0.0.8
+
+# ── Vision / Image processing ─────────────────────────────────────────────────
+Pillow>=10.0.0
+opencv-python>=4.9.0
+scikit-learn>=1.4.0          # KMeans for colour clustering
+
+# ── Vector search ─────────────────────────────────────────────────────────────
+faiss-cpu>=1.8.0             # use faiss-gpu if CUDA available
+
+# ── Storage ───────────────────────────────────────────────────────────────────
+# sqlite3 is part of Python stdlib — no extra package needed
+
+# ── Configuration ─────────────────────────────────────────────────────────────
+PyYAML>=6.0.1
+
+# ── Web UI ────────────────────────────────────────────────────────────────────
+gradio>=4.40.0
+
+# ── Utilities ─────────────────────────────────────────────────────────────────
+numpy>=1.26.0
+tqdm>=4.66.0
+rich>=13.7.0                 # coloured logging
+huggingface-hub>=0.23.0      # model download helper
+
+# ── Optional (uncomment for GPU) ─────────────────────────────────────────────
+# faiss-gpu>=1.8.0
+# bitsandbytes>=0.43.0       # 4-bit quantisation for the VLM
