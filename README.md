@@ -1429,13 +1429,3 @@ MIT License - see LICENSE file for details
 - **Hugging Face** - Model hosting & transformers library
 
 ---
-
-## 📧 Contact
-
-For questions, issues, or collaboration:
-- GitHub Issues: [Open an issue](https://github.com/your-repo/issues)
-- Email: your-email@example.com
-
----
-
-**Built with ❤️ for the fashion tech community**
